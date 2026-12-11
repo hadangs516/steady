@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steady — dense text, one line at a time</title>
+<meta name="description" content="Steady turns dense text into short lines you read at your own pace, silently or read aloud. Nothing you paste leaves your browser.">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="icons/steady.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#reader">Skip to the reader</a>
+
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Steady</h1>
+        <p class="tagline">Dense text, one line at a time.</p>
+      </div>
+    </div>
+    <p class="privacy"><span aria-hidden="true">🔒</span> Nothing you paste leaves this page.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ---------- input ---------- -->
+  <section id="inputView" class="panel" aria-labelledby="inputTitle">
+    <h2 id="inputTitle">Paste the text you have to get through</h2>
+    <p class="lede">
+      A letter, a prescription leaflet, a terms page, an exam instruction. Steady cuts it into short
+      lines, follows along with you, and can read it aloud. Your text stays on this device.
+    </p>
+
+    <label class="field-label" for="sourceText">Your text</label>
+    <textarea id="sourceText" rows="8" spellcheck="false"
+      placeholder="Paste here. Nothing is uploaded anywhere."></textarea>
+
+    <div class="row">
+      <button id="startBtn" class="btn primary" type="button">Read this</button>
+      <button id="clearBtn" class="btn ghost" type="button">Clear</button>
+      <span class="samples-label" id="samplesLabel">or try a sample:</span>
+      <div class="samples" role="group" aria-labelledby="samplesLabel">
+        <button class="chip" type="button" data-sample="notice">Benefits notice</button>
+        <button class="chip" type="button" data-sample="leaflet">Medicine leaflet</button>
+        <button class="chip" type="button" data-sample="exam">Exam instruction</button>
+        <button class="chip" type="button" data-sample="korean" lang="ko">한국어 안내문</button>
+      </div>
+    </div>
+    <p id="inputStatus" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- ---------- reader ---------- -->
+  <section id="readerView" class="panel reader-panel" aria-labelledby="readerTitle" hidden>
+    <div class="reader-head">
+      <h2 id="readerTitle">Reading</h2>
+      <p class="reader-meta"><span id="lineCounter">Line 1 of 1</span> · <span id="progress">0%</span></p>
+      <button id="newTextBtn" class="btn ghost small" type="button">New text</button>
+    </div>
+
+    <div class="reader-body">
+      <div id="reader" class="reader" tabindex="-1" aria-label="Text to read">
+        <div id="lines" class="lines"></div>
+        <div id="ruler" class="ruler" aria-hidden="true" hidden></div>
+      </div>
+
+      <aside class="controls" aria-labelledby="controlsTitle">
+        <h3 id="controlsTitle">Reading controls</h3>
+
+        <div class="control">
+          <button id="playBtn" class="btn primary wide" type="button" aria-pressed="false">
+            <span class="play-icon" aria-hidden="true">▶</span> <span id="playLabel">Play</span>
+          </button>
+          <p class="hint">Space plays and pauses. Arrow keys move one line.</p>
+        </div>
+
+        <div class="control">
+          <label for="speed">Pace <output id="speedOut" for="speed">110 words a minute</output></label>
+          <input id="speed" type="range" min="60" max="240" step="10" value="110">
+        </div>
+
+        <div class="control">
+          <label for="size">Text size <output id="sizeOut" for="size">20 px</output></label>
+          <input id="size" type="range" min="16" max="34" step="2" value="20">
+        </div>
+
+        <div class="control">
+          <label for="width">Line length <output id="widthOut" for="width">30 characters</output></label>
+          <input id="width" type="range" min="18" max="60" step="2" value="30">
+        </div>
+
+        <div class="control">
+          <label for="spacing">Line spacing <output id="spacingOut" for="spacing">1.7</output></label>
+          <input id="spacing" type="range" min="1.3" max="2.4" step="0.1" value="1.7">
+        </div>
+
+        <fieldset class="control">
+          <legend>Colours</legend>
+          <div class="segmented" role="radiogroup" aria-label="Colour theme">
+            <button type="button" role="radio" aria-checked="true" data-theme="paper" class="seg">Paper</button>
+            <button type="button" role="radio" aria-checked="false" data-theme="contrast" class="seg">High contrast</button>
+            <button type="button" role="radio" aria-checked="false" data-theme="dark" class="seg">Dark</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="control">
+          <legend>Focus</legend>
+          <label class="switch"><input type="checkbox" id="soloOnly"> <span>Show only the current line</span></label>
+          <label class="switch"><input type="checkbox" id="rulerToggle"> <span>Reading ruler</span></label>
+          <label class="switch"><input type="checkbox" id="listenToggle"> <span>Read aloud</span></label>
+          <p id="listenNote" class="hint" hidden>This browser has no speech voice, so silent mode is on.</p>
+        </fieldset>
+
+        <div class="control">
+          <button id="copyBtn" class="btn ghost wide" type="button">Copy as short lines</button>
+          <button id="resetBtn" class="btn ghost wide" type="button">Reset settings</button>
+        </div>
+
+        <p id="liveStatus" class="status" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">Why this exists</h2>
+    <p>
+      Most public information is written for confident readers. Benefits letters, discharge notes and
+      exam instructions assume you can hold a long sentence in working memory, ignore background
+      colour and skim for the one line that matters. For people with dyslexia, ADHD, aphasia, low
+      vision or a different first language, that is where reading stops.
+    </p>
+    <p>
+      Steady keeps the text, but changes how you meet it: short lines, one place to look, a pace you
+      set, and speech when you want it. It never rewrites or simplifies the words, because changing
+      someone's legal or medical text for them is not a helper's call.
+    </p>
+    <ul class="facts">
+      <li>Everything runs in this page: no account, no upload, no analytics.</li>
+      <li>Keyboard-complete: play with Space, move with arrows, adjust size with + and −.</li>
+      <li>Works offline once loaded; settings and your place are saved on this device.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Steady · built for Hack4Service: AccessHack 2026 · <a href="https://github.com/hadangs516/steady">source code</a></p>
+</footer>
+
+<script src="js/chunk.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
