@@ -20,7 +20,7 @@
         <p class="tagline">Dense text, one line at a time.</p>
       </div>
     </div>
-    <p class="privacy"><span aria-hidden="true">🔒</span> Nothing you paste leaves this page.</p>
+    <p class="privacy"><span aria-hidden="true">🔒</span> Nothing you paste leaves this page — it is kept only in this browser's storage, and you can erase it.</p>
   </div>
 </header>
 
@@ -35,6 +35,10 @@
     </p>
 
     <label class="field-label" for="sourceText">Your text</label>
+    <p class="storage-note" id="storageNote">
+      Your text is saved in this browser so you can resume, which means it stays on this device until
+      you erase it. Processing happens locally; nothing is uploaded.
+    </p>
     <textarea id="sourceText" rows="8" spellcheck="false"
       placeholder="Paste here. Nothing is uploaded anywhere."></textarea>
 
@@ -116,6 +120,7 @@
         <div class="control">
           <button id="copyBtn" class="btn ghost wide" type="button">Copy as short lines</button>
           <button id="resetBtn" class="btn ghost wide" type="button">Reset settings</button>
+          <button id="eraseBtn" class="btn ghost wide" type="button">Erase this device's copy</button>
         </div>
 
         <p id="liveStatus" class="status" role="status" aria-live="polite"></p>

@@ -433,6 +433,22 @@
       }
     });
 
+    $('#eraseBtn').addEventListener('click', () => {
+      pause();
+      try {
+        localStorage.removeItem(DOC_KEY);
+        localStorage.removeItem(PREFS_KEY);
+      } catch (e) { /* private mode */ }
+      state.text = '';
+      state.lines = [];
+      $('#sourceText').value = '';
+      $('#readerView').hidden = true;
+      $('#inputView').hidden = false;
+      $('#lines').innerHTML = '';
+      announce('Saved copy erased. Nothing remains on this device.');
+      $('#sourceText').focus();
+    });
+
     $('#resetBtn').addEventListener('click', () => {
       state.prefs = Object.assign({}, DEFAULTS);
       savePrefs(); applyPrefs();
